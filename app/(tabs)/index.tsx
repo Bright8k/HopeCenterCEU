@@ -12,6 +12,8 @@ import { usePreferences } from '@/context/PreferencesContext';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { ProgressBar } from '@/components/ui/ProgressBar';
+import { HcbcLogo } from '@/components/ui/HcbcLogo';
+import { ceuFillFraction } from '@/lib/ceuCelebration';
 import { ROLE_CEU_REQUIREMENTS, ROLE_LABELS } from '@/constants/roles';
 import { hasSupabaseEnv } from '@/lib/supabase';
 import { Typography, withAlpha } from '@/constants/theme';
@@ -42,6 +44,7 @@ export default function DashboardScreen() {
   const completed = progress?.completedCourses ?? 0;
   const streakDays = streak?.currentStreak ?? 0;
   const ceuLeft = Math.max(0, required - earned);
+  const logoFill = isStudent ? 1 : loading ? null : ceuFillFraction(earned, required);
 
   const fade = (delay: number) =>
     preferences.reducedMotion ? undefined : FadeInDown.delay(delay).duration(350);
@@ -55,12 +58,24 @@ export default function DashboardScreen() {
     >
       {/* ── Hero ── */}
       <Animated.View entering={fade(0)} style={styles.hero}>
-        <Text style={styles.eyebrow} numberOfLines={1}>
-          {getGreeting()}{roleLabel ? ` · ${roleLabel}` : ''}
-        </Text>
-        <Text style={styles.heroName} accessibilityRole="header">
-          {firstName}
-        </Text>
+        <View style={styles.heroCopy}>
+          <Text style={styles.eyebrow} numberOfLines={1}>
+            {getGreeting()}{roleLabel ? ` · ${roleLabel}` : ''}
+          </Text>
+          <Text style={styles.heroName} accessibilityRole="header">
+            {firstName}
+          </Text>
+        </View>
+        <HcbcLogo
+          size={76}
+          intro
+          progress={logoFill}
+          accessibilityLabel={
+            isStudent || logoFill === null
+              ? 'Hope Center logo'
+              : `Hope Center logo, ${Math.round(logoFill * 100)} percent filled with color as you earn CEUs`
+          }
+        />
       </Animated.View>
 
       {!hasSupabaseEnv && (
@@ -356,7 +371,8 @@ const createStyles = (
   StyleSheet.create({
     container: { flex: 1, backgroundColor: colors.background },
     content: { padding: 20, paddingBottom: 48, gap: 14 },
-    hero: { paddingTop: 8, paddingBottom: 4 },
+    hero: { paddingTop: 8, paddingBottom: 4, flexDirection: 'row', alignItems: 'center', gap: 12 },
+    heroCopy: { flex: 1 },
     eyebrow: { fontSize: 13 * textScale, fontFamily: Typography.bodySemiBold, color: colors.textMuted, letterSpacing: 0.3, marginBottom: 6 },
     heroName: { fontSize: 34 * textScale, lineHeight: 40, fontFamily: Typography.bodyExtraBold, color: colors.text },
     noticeCard: {},

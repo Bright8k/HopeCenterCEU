@@ -6,3 +6,9 @@ export function tapHaptic(enabled: boolean) {
   if (!enabled || Platform.OS === 'web') return;
   void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
 }
+
+/** Celebratory feedback for milestones such as earning CEUs. */
+export function successHaptic(enabled: boolean) {
+  if (!enabled || Platform.OS === 'web') return;
+  void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+}
