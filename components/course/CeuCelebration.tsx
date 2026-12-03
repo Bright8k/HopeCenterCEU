@@ -20,7 +20,7 @@ function getCopy(c: Celebration, role: string | null) {
   if (c.kind === 'requirement') {
     return {
       title: 'Requirement complete!',
-      body: `You've earned all ${fmt(c.required)} CEUs required for your ${role ?? ''} renewal. Your logo is full of color — amazing work!`,
+      body: `You've earned all ${fmt(c.required)} CEUs required for your ${role ? `${role} ` : ''}renewal. Your logo is full of color — amazing work!`,
     };
   }
   if (c.ceuValue === 0) {
