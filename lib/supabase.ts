@@ -77,8 +77,8 @@ const storage: SupabaseStorage =
 
 function createSupabaseClient() {
   return createClient<Database>(
-    supabaseUrl ?? FALLBACK_SUPABASE_URL,
-    supabasePublishableKey ?? FALLBACK_SUPABASE_PUBLISHABLE_KEY,
+    supabaseUrl || FALLBACK_SUPABASE_URL,
+    supabasePublishableKey || FALLBACK_SUPABASE_PUBLISHABLE_KEY,
     {
       auth: {
         storage,

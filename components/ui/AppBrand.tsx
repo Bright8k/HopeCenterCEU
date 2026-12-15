@@ -1,6 +1,6 @@
-import { Image, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
+import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { usePreferences } from '@/context/PreferencesContext';
-import { HOPE_CENTER_LOGO } from '@/constants/brand';
+import { HcbcLogo } from '@/components/ui/HcbcLogo';
 import { Typography } from '@/constants/theme';
 
 type AppBrandProps = {
@@ -23,7 +23,10 @@ export function AppBrand({
 
   const inner = (
     <>
-      <Image source={HOPE_CENTER_LOGO} style={styles.logo} resizeMode="contain" />
+      <HcbcLogo
+        size={compact ? 40 : 52}
+        accessibilityLabel={logoOnly && !onPress ? 'Hope Center for Behavior Change' : undefined}
+      />
       {!logoOnly ? (
         <View style={styles.copy}>
           <Text style={styles.title}>Hope Center</Text>
@@ -62,11 +65,6 @@ const createStyles = (
       flexDirection: 'row',
       alignItems: 'center',
       gap: compact ? 8 : 10,
-    },
-    logo: {
-      width: compact ? 42 : 52,
-      height: compact ? 42 : 52,
-      borderRadius: compact ? 21 : 26,
     },
     copy: {
       justifyContent: 'center',

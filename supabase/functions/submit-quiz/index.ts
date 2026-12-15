@@ -116,6 +116,7 @@ Deno.serve(async (req) => {
       correct,
       total,
       completionId: certified ? completionId : null,
+      firstPass: passed && existing?.passed !== true,
     })
   } catch (err) {
     console.error('submit-quiz failed', err)

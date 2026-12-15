@@ -13,6 +13,8 @@ export type QuizResult = {
   passed: boolean;
   correct: number;
   total: number;
+  /** False on a retake of an already-passed course, which adds no CEUs. */
+  creditEarned: boolean;
 };
 
 type QuizState = {
@@ -140,7 +142,14 @@ export function useQuiz(courseId: string) {
       return;
     }
 
-    const result: QuizResult = { score: data.score, passed: data.passed, correct: data.correct, total: data.total };
+    const result: QuizResult = {
+      score: data.score,
+      passed: data.passed,
+      correct: data.correct,
+      total: data.total,
+      // Older deployments of submit-quiz don't send firstPass; assume new credit
+      creditEarned: data.passed === true && data.firstPass !== false,
+    };
     const completionId: string | null = data.completionId ?? null;
 
     setState((s) => ({

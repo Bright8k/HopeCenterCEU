@@ -16,6 +16,8 @@ import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { usePreferences } from '@/context/PreferencesContext';
 import { useQuiz } from '@/hooks/useQuiz';
+import { useCeuCelebration } from '@/hooks/useCeuCelebration';
+import { CeuCelebration } from '@/components/course/CeuCelebration';
 import { Typography, withAlpha } from '@/constants/theme';
 
 const OPTION_LABELS = ['A', 'B', 'C', 'D'];
@@ -28,6 +30,7 @@ export default function QuizScreen() {
     certUrl, certGenerating, error, submitError, setAnswer, submit, reset,
   } = useQuiz(courseId);
   const [currentIndex, setCurrentIndex] = useState(0);
+  const { celebration, captureBaseline, dismiss } = useCeuCelebration(result, course?.ceu_value ?? 0);
   const styles = createStyles(colors, textScale);
 
   // ─── Loading ─────────────────────────────────────────────────────────────
@@ -71,6 +74,7 @@ export default function QuizScreen() {
           <View style={styles.headerRight} />
         </View>
 
+        <CeuCelebration celebration={celebration} onClose={dismiss} />
         <ScrollView contentContainerStyle={styles.resultContent}>
           <View
             style={[
@@ -259,7 +263,10 @@ export default function QuizScreen() {
         {isLast ? (
           <Button
             title={allAnswered ? 'Submit' : `${answeredCount}/${questions.length} answered`}
-            onPress={submit}
+            onPress={() => {
+              captureBaseline();
+              void submit();
+            }}
             loading={submitting}
             disabled={!allAnswered}
             style={styles.submitBtn}
